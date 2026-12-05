@@ -9,8 +9,14 @@ fetch(url, {
 })
   .then(response => response.json())
   .then(data => {
+    if (!data.records) throw new Error(data.error ? data.error.type : "No records");
     allProducts = data.records;
     renderProducts(allProducts);
+  })
+  .catch(error => {
+    console.error("Could not load products:", error);
+    document.querySelector(".product-grid").innerHTML =
+      '<p class="grid-message">Our pieces are taking a moment to arrive. Please refresh, or message us on WhatsApp.</p>';
   });
 
 // Ask Cloudinary for a smaller, web-friendly version of each photo
@@ -30,13 +36,15 @@ function renderProducts(records) {
     const card = document.createElement("article");
     card.className = "product-card";
 
+    const enquiry = encodeURIComponent(`Hi Audarya! I'd like to know more about the ${fields.product_name}.`);
+
     card.innerHTML = `
-      <img src="${smallImage(fields.image_url)}" alt="${fields.product_name}" loading="lazy">
-      <h2>${fields.product_name}</h2>
+      <div class="image-wrap">
+        <img src="${smallImage(fields.image_url)}" alt="${fields.product_name}" loading="lazy">
+      </div>
+      <h3>${fields.product_name}</h3>
       <p class="short-line">${fields.short_line || ''}</p>
-      <a href="https://wa.me/918810307647?text=Hi! I am interested in the ${encodeURIComponent(fields.product_name)}" class="whatsapp-btn">
-        Message on WhatsApp
-      </a>
+      <a href="https://wa.me/918810307647?text=${enquiry}" class="text-link" target="_blank" rel="noopener">Enquire</a>
     `;
 
     grid.appendChild(card);
@@ -52,11 +60,11 @@ function filterByCategory(category) {
   }
 }
 
-const navLinks = document.querySelectorAll("nav a");
-navLinks.forEach(link => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    const category = link.getAttribute("data-category");
-    filterByCategory(category);
+const filterButtons = document.querySelectorAll(".filter");
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(b => b.classList.remove("is-active"));
+    button.classList.add("is-active");
+    filterByCategory(button.dataset.category);
   });
 });

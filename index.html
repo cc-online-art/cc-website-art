@@ -3,32 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Audariya</title>
+  <title>Audarya</title>
+  <meta name="description" content="Audarya: thoughtfully designed gifts, statement pieces and beautiful things for every occasion.">
+  <!-- Brand fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header>
-    <img src="images/cc-logo.jpeg" alt="Audariya logo" width="60">
-    <h1>Audariya</h1>
-  <nav>
-    <a href="#" data-category="all">All Products</a>
-    <a href="#" data-category="Box">Boxes</a>
-    <a href="#" data-category="Bowl">Bowls</a>
-    <a href="#" data-category="Platter">Platters</a>
-    <a href="#" data-category="German Silver">German Silver</a>
-  </nav>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo-link">
+        <!-- Temporary text wordmark. Swap for the official logo image when it's ready. -->
+        <span class="wordmark">Audarya</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#shop">Shop</a>
+        <a href="https://wa.me/918810307647?text=Hi%20Audarya!%20I%27d%20like%20to%20know%20about%20wholesale%20orders." target="_blank" rel="noopener">For Businesses</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="product-grid"></section>
+  <main id="top">
+
+    <section class="hero section-dark">
+      <div class="container">
+        <h1 class="display">First impressions<br><em>are our thing.</em></h1>
+        <p class="hero-copy">Thoughtfully designed gifts, statement pieces and beautiful things for every occasion.</p>
+        <div class="button-row">
+          <a href="#shop" class="btn btn-gold">Explore the Collection</a>
+          <a href="https://wa.me/918810307647?text=Hi%20Audarya!%20I%27d%20like%20to%20know%20about%20wholesale%20orders." class="btn btn-outline-light" target="_blank" rel="noopener">For Businesses</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="section section-light">
+      <div class="container">
+        <p class="eyebrow">The collection</p>
+        <h2 class="section-heading">Ordinary<br><em>isn't our thing.</em></h2>
+
+        <div class="filters" role="group" aria-label="Filter by category">
+          <button type="button" class="filter is-active" data-category="all">All</button>
+          <button type="button" class="filter" data-category="Box">Boxes</button>
+          <button type="button" class="filter" data-category="Bowl">Bowls</button>
+          <button type="button" class="filter" data-category="Platter">Platters</button>
+          <button type="button" class="filter" data-category="German Silver">German Silver</button>
+        </div>
+
+        <div class="product-grid"></div>
+      </div>
+    </section>
+
   </main>
+
+  <footer id="contact" class="site-footer section-dark">
+    <div class="container footer-inner">
+      <h2 class="footer-heading">The end?<br><em>Not quite.</em></h2>
+      <ul class="contact-list">
+        <li><a href="https://www.instagram.com/audarya.co/" target="_blank" rel="noopener">Instagram · @audarya.co</a></li>
+        <li><a href="https://wa.me/918810307647" target="_blank" rel="noopener">WhatsApp · +91 88103 07647</a></li>
+      </ul>
+    </div>
+  </footer>
 
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
-
-
-
-

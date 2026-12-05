@@ -1,111 +1,275 @@
+/* =========================================================
+   AUDARYA DESIGN TOKENS
+   Every colour, font and spacing value lives here.
+   Change a token once and the whole site follows.
+   ========================================================= */
 :root {
-  --color-ivory: #F5EFE4;
-  --color-maroon: #7B1E3A;
-  --color-gold: #C9A24B;
-  --color-text: #2B241E;
-  --font-heading: 'Georgia', serif;
-  --font-body: 'Helvetica Neue', Arial, sans-serif;
+  /* Colours (official brand library) */
+  --emerald: #003429;          /* primary: header, dark sections, buttons */
+  --gold: #D2A966;             /* accents and text on emerald */
+  --ivory: #F5EFDF;            /* main light background */
+  --porcelain: #FBF8F0;        /* cards and product sections */
+  --burgundy: #792E41;         /* rare playful accent */
+  --ink: #263B34;              /* body text */
+  --olive-grey: #64685D;       /* secondary text, specs */
+  --border: #E6DAC0;           /* thin lines */
+  --muted-gold: #AE8F65;       /* secondary metallic accent */
+
+  /* Fonts */
+  --font-display: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  --font-body: 'DM Sans', 'Lato', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Type scale (shrinks smoothly on small screens) */
+  --text-hero: clamp(2.6rem, 6vw + 1rem, 5.5rem);
+  --text-section: clamp(2.2rem, 3vw + 1rem, 3.5rem);
+  --text-product: clamp(1.4rem, 0.6vw + 1.1rem, 1.6rem);
+  --text-body: 1.0625rem;      /* 17px */
+  --text-small: 0.875rem;      /* 14px */
+  --text-eyebrow: 0.75rem;     /* 12px */
+
+  /* Spacing (multiples of 8px) */
+  --space-1: 0.5rem;   /* 8 */
+  --space-2: 1rem;     /* 16 */
+  --space-3: 1.5rem;   /* 24 */
+  --space-4: 2rem;     /* 32 */
+  --space-6: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-12: 6rem;    /* 96 */
+  --space-15: 7.5rem;  /* 120 */
+
+  --container: 1280px;
+  --gutter: clamp(1.25rem, 5vw, 5rem);  /* 20px mobile, up to 80px desktop */
+  --radius: 3px;
+  --ease: 300ms ease;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* ---------- Base ---------- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   font-family: var(--font-body);
-  color: var(--color-text);
-  background-color: var(--color-ivory);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--ivory);
+  -webkit-font-smoothing: antialiased;
 }
 
-header {
-  background-color: var(--color-maroon);
-  color: var(--color-ivory);
-  padding: 1.5rem 2rem;
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Display type: a regular line + an italic line is our signature */
+.display, .section-heading, .footer-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.display em, .section-heading em, .footer-heading em { font-style: italic; }
+
+.eyebrow {
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--olive-grey);
+  margin-bottom: var(--space-2);
+}
+
+/* ---------- Sections ---------- */
+.section { padding: var(--space-15) 0; }
+.section-dark { background: var(--emerald); color: var(--ivory); }
+.section-light { background: var(--ivory); }
+
+.section-heading {
+  font-size: var(--text-section);
+  color: var(--emerald);
+  margin-bottom: var(--space-6);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--emerald);
+  border-bottom: 1px solid rgba(210, 169, 102, 0.25);
+}
+.header-inner {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  justify-content: space-between;
+  min-height: 80px;
 }
-
-header h1 {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
+.logo-link { text-decoration: none; }
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--gold);
 }
-
-nav {
-  margin-left: auto;
-  display: flex;
-  gap: 1.5rem;
-}
-
-nav a {
-  color: var(--color-ivory);
+.main-nav { display: flex; gap: var(--space-4); }
+.main-nav a {
+  color: var(--ivory);
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: var(--text-small);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-size: 0 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--ease), color var(--ease);
 }
+.main-nav a:hover { color: var(--gold); background-size: 100% 1px; }
 
-nav a:hover {
-  color: var(--color-gold);
+/* ---------- Hero ---------- */
+.hero { padding: clamp(4rem, 12vw, 9rem) 0; }
+.hero .display { font-size: var(--text-hero); color: var(--ivory); margin-bottom: var(--space-4); }
+.hero .display em { color: var(--gold); }
+.hero-copy { max-width: 34rem; font-size: 1.125rem; opacity: 0.9; margin-bottom: var(--space-6); }
+
+/* ---------- Buttons ---------- */
+.button-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease), border-color var(--ease);
 }
+.btn-primary { background: var(--emerald); color: var(--ivory); }
+.btn-primary:hover { background: var(--ink); }
+.btn-gold { background: var(--gold); color: var(--emerald); }
+.btn-gold:hover { background: var(--ivory); }
+.btn-outline-light { border-color: var(--gold); color: var(--ivory); }
+.btn-outline-light:hover { background: var(--gold); color: var(--emerald); }
 
-main {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 2rem;
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-6);
 }
+.filter {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+  padding: var(--space-1) 0;
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--olive-grey);
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease);
+}
+.filter:hover { color: var(--emerald); }
+.filter.is-active { color: var(--emerald); border-bottom-color: var(--emerald); }
 
+/* ---------- Product grid + card ---------- */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-6) var(--space-4);
 }
 
-.product-card {
-  background-color: #FFFFFF;
-  border-radius: 12px;
+.product-card { display: flex; flex-direction: column; }
+
+.product-card .image-wrap {
+  background: var(--porcelain);
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  text-align: center;
-  padding-bottom: 1.5rem;
-  transition: transform 0.2s ease;
+  margin-bottom: var(--space-3);
 }
-
-.product-card:hover {
-  transform: translateY(-4px);
-}
-
 .product-card img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  display: block;
+  transition: transform 600ms ease;
 }
+.product-card:hover img { transform: scale(1.03); }
 
-.product-card h2 {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  margin: 1rem 0 0.25rem;
+.product-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-product);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--emerald);
+  margin-bottom: var(--space-1);
 }
-
 .product-card .short-line {
-  color: var(--color-maroon);
-  font-size: 0.9rem;
-  margin: 0 1rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--olive-grey);
+  margin-bottom: var(--space-2);
 }
-
-.whatsapp-btn {
-  display: inline-block;
-  background-color: #25D366;
-  color: white;
+.text-link {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--emerald);
   text-decoration: none;
-  padding: 0.6rem 1.2rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: bold;
-  transition: background-color 0.2s ease;
+  border-bottom: 1px solid var(--muted-gold);
+  padding-bottom: 2px;
+  transition: color var(--ease), border-color var(--ease);
+}
+.text-link::after { content: " →"; }
+.text-link:hover { color: var(--burgundy); border-color: var(--burgundy); }
+
+.grid-message { color: var(--olive-grey); }
+
+/* ---------- Footer ---------- */
+.site-footer { padding: var(--space-12) 0; }
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6);
+}
+.footer-heading { font-size: var(--text-section); color: var(--ivory); }
+.footer-heading em { color: var(--gold); }
+.contact-list { list-style: none; display: grid; gap: var(--space-1); }
+.contact-list a { color: var(--ivory); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color var(--ease), color var(--ease); }
+.contact-list a:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .section { padding: var(--space-8) 0; }
+  .header-inner { min-height: 64px; }
+  .wordmark { font-size: 1.6rem; }
+  .main-nav { gap: var(--space-2); }
+  .product-grid { grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-2); }
+  .product-card .short-line { display: none; }
 }
 
-.whatsapp-btn:hover {
-  background-color: #1DA851;
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
 }
+html { scroll-behavior: smooth; }
