@@ -1,0 +1,7 @@
+# Netlify settings for the Audarya site.
+# On every deploy, Netlify runs the command below. It writes js/config.js
+# from the AIRTABLE_TOKEN and BASE_ID keys saved in Netlify, so the token
+# never has to be committed to GitHub.
+[build]
+  publish = "."
+  command = '''echo "const AIRTABLE_TOKEN='$AIRTABLE_TOKEN'; const BASE_ID='$BASE_ID';" > js/config.js'''
