@@ -30,11 +30,19 @@ function renderProducts(records) {
   const grid = document.querySelector(".product-grid");
   grid.innerHTML = "";
 
+  // On the full collection, open with a statement tile instead of a product
+  if (records === allProducts) {
+    const tile = document.createElement("div");
+    tile.className = "statement-tile reveal";
+    tile.innerHTML = `<span class="rule"></span><p>A little too pretty<br><em>to give away.</em></p>`;
+    grid.appendChild(tile);
+  }
+
   records.forEach(record => {
     const fields = record.fields;
 
     const card = document.createElement("article");
-    card.className = "product-card";
+    card.className = "product-card reveal";
 
     const enquiry = encodeURIComponent(`Hi Audarya! I'd like to know more about the ${fields.product_name}.`);
 
@@ -49,7 +57,24 @@ function renderProducts(records) {
 
     grid.appendChild(card);
   });
+
+  watchForReveal();
 }
+
+// Fade elements in once they scroll into view
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+function watchForReveal() {
+  document.querySelectorAll(".reveal:not(.is-visible)").forEach(el => revealObserver.observe(el));
+}
+watchForReveal();
 
 function filterByCategory(category) {
   if (category === "all") {

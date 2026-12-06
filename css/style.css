@@ -37,7 +37,7 @@
   --space-12: 6rem;    /* 96 */
   --space-15: 7.5rem;  /* 120 */
 
-  --container: 1280px;
+  --container: 1440px;
   --gutter: clamp(1.25rem, 5vw, 5rem);  /* 20px mobile, up to 80px desktop */
   --radius: 3px;
   --ease: 300ms ease;
@@ -91,6 +91,25 @@ a { color: inherit; }
 .section { padding: var(--space-15) 0; }
 .section-dark { background: var(--emerald); color: var(--ivory); }
 .section-light { background: var(--ivory); }
+
+/* Thin antique-gold hairline between sections */
+.hero, .site-footer { position: relative; }
+.hero::after, .site-footer::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: min(var(--container), calc(100% - 2 * var(--gutter)));
+  transform: translateX(-50%);
+  height: 1px;
+  background: var(--muted-gold);
+  opacity: 0.6;
+}
+.hero::after { bottom: 0; }
+.site-footer::before { top: 0; }
+
+/* Gentle fade-in as things scroll into view */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 700ms ease, transform 700ms ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
 
 .section-heading {
   font-size: var(--text-section);
@@ -194,9 +213,29 @@ a { color: inherit; }
 /* ---------- Product grid + card ---------- */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--space-6) var(--space-4);
+  /* Fits as many 200px+ columns as the screen allows:
+     about 3 on a laptop, 4–5 on a big screen. Scales to 200+ products. */
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-6) var(--space-3);
 }
+
+/* Editorial statement tile that sits in the grid like a product */
+.statement-tile {
+  background: var(--emerald);
+  color: var(--ivory);
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-4);
+}
+.statement-tile p {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1vw + 0.8rem, 2rem);
+  line-height: 1.05;
+}
+.statement-tile em { color: var(--gold); }
+.statement-tile .rule { width: 48px; height: 1px; background: var(--gold); margin-bottom: var(--space-3); }
 
 .product-card { display: flex; flex-direction: column; }
 
@@ -263,13 +302,15 @@ a { color: inherit; }
   .header-inner { min-height: 64px; }
   .wordmark { font-size: 1.6rem; }
   .main-nav { gap: var(--space-2); }
-  .product-grid { grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-2); }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-2); }
+  .statement-tile { padding: var(--space-2); }
   .product-card .short-line { display: none; }
 }
 
 /* Respect people who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
 html { scroll-behavior: smooth; }
